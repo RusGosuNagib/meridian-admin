@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail · Meridian Admin</title>
+  <meta name="description" content="Three-pane mail interface with folders, message list and reading pane.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="mail">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content content--tight">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Mail</h1>
+            <p><span data-mail-unread>0</span> <span data-mail-unread-label>unread messages</span> in the shared operations inbox.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Mail sync is not connected in this template.">
+              <span data-icon="refresh"></span> Refresh
+            </button>
+            <button class="btn btn--primary" type="button" data-modal-open="compose-modal">
+              <span data-icon="edit"></span> Compose
+            </button>
+          </div>
+        </div>
+
+        <div class="mail-layout">
+          <aside class="mail-side">
+            <button class="btn btn--primary btn--block mail-compose" type="button" data-modal-open="compose-modal">
+              <span data-icon="edit"></span> Compose
+            </button>
+            <nav id="mail-folders" aria-label="Mail folders"></nav>
+          </aside>
+
+          <div class="mail-column">
+            <div class="mail-list__head">
+              <div class="input-icon grow">
+                <span data-icon="search"></span>
+                <input class="input" type="search" id="mail-search" placeholder="Search mail…" aria-label="Search mail">
+              </div>
+            </div>
+            <div class="mail-list" id="mail-list"></div>
+          </div>
+
+          <div class="mail-reader" id="mail-reader"></div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="compose-modal" role="dialog" aria-modal="true" aria-labelledby="compose-title" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--lg">
+      <form data-validate data-success="Message sent." data-close-modal data-reset>
+        <div class="modal__header">
+          <div>
+            <div class="modal__title" id="compose-title">New message</div>
+            <div class="modal__subtitle">Demo composer — messages are not actually sent.</div>
+          </div>
+          <button class="modal__close" type="button" data-modal-close aria-label="Close dialog"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="field field--full">
+              <label class="field__label" for="compose-to">To <span class="req">*</span></label>
+              <input class="input" id="compose-to" name="to" type="email" placeholder="name@company.com" required data-validate-email>
+              <span class="field__error"></span>
+            </div>
+            <div class="field field--full">
+              <label class="field__label" for="compose-subject">Subject <span class="req">*</span></label>
+              <input class="input" id="compose-subject" name="subject" type="text" placeholder="What is this about?" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field field--full">
+              <label class="field__label" for="compose-body">Message</label>
+              <textarea class="textarea" id="compose-body" name="body" rows="8" placeholder="Write your message…"></textarea>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mt-3 text-xs text-muted">
+            <span data-icon="paperclip"></span> Attachments are not connected in this demo.
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--secondary" type="button" data-modal-close>Discard</button>
+          <button class="btn btn--primary" type="submit">
+            <span data-icon="send"></span> Send message
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

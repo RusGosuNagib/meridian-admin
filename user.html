@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User details · Meridian Admin</title>
+  <meta name="description" content="User profile with role, activity, skills and active sessions.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="user">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <a class="text-xs text-muted" href="users.html">← Back to users</a>
+            <h1>User details</h1>
+            <p>Profile, access and recent activity for this team member.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Password reset emails are not connected.">
+              <span data-icon="lock"></span> Reset password
+            </button>
+            <button class="btn btn--primary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Editing users is a demo action.">
+              <span data-icon="edit"></span> Edit user
+            </button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="profile-head">
+            <span class="avatar avatar--xl" data-detail-avatar>AM</span>
+            <div class="profile-head__meta">
+              <div class="profile-head__name">
+                <h2 data-detail-name>Alex Morgan</h2>
+                <span data-detail-status></span>
+              </div>
+              <div class="profile-head__role" data-detail-role>Administrator</div>
+              <div class="profile-head__facts">
+                <span><span data-icon="mail"></span> <span data-detail-email>alex.morgan@meridian.app</span></span>
+                <span><span data-icon="briefcase"></span> <span data-detail-team>Management</span></span>
+                <span><span data-icon="map-pin"></span> San Francisco, US</span>
+                <span><span data-icon="clock"></span> Last active <span data-detail-last>Just now</span></span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn--secondary btn--sm" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Direct messages are not connected.">
+                <span data-icon="message-square"></span> Message
+              </button>
+              <div class="dropdown">
+                <button class="icon-button" type="button" data-dropdown-toggle aria-label="More user actions"><span data-icon="more-horizontal"></span></button>
+                <div class="dropdown__menu">
+                  <button class="dropdown__item" type="button" data-action="toast" data-toast-title="Demo action" data-toast="User export is a demo action."><span data-icon="download"></span> Export data</button>
+                  <button class="dropdown__item" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Role changes are a demo action."><span data-icon="shield"></span> Change role</button>
+                  <div class="dropdown__divider"></div>
+                  <button class="dropdown__item is-danger" type="button" data-action="toast" data-toast-title="Demo action" data-toast-type="warning" data-toast="Suspension flow is a demo action."><span data-icon="trash"></span> Suspend user</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="profile-grid mt-5">
+          <div class="flex column gap-5">
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">About</div>
+              </div>
+              <div class="card__body">
+                <div class="form-grid">
+                  <div class="field">
+                    <span class="field__label">Full name</span>
+                    <span class="text-2" data-detail-name>Alex Morgan</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">User ID</span>
+                    <span class="text-2 mono" data-detail-id>U1</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">Email</span>
+                    <span class="text-2" data-detail-email>alex.morgan@meridian.app</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">Team</span>
+                    <span class="text-2" data-detail-team>Management</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">Joined</span>
+                    <span class="text-2" data-detail-joined>January 1, 2026</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">Timezone</span>
+                    <span class="text-2">Pacific Time (GMT-08:00)</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card__header">
+                <div>
+                  <div class="card__title">Recent activity</div>
+                  <div class="card__subtitle">Latest recorded actions for this user</div>
+                </div>
+                <a class="btn btn--sm btn--secondary" href="activity.html">Audit log</a>
+              </div>
+              <ul class="list" id="user-activity"></ul>
+            </section>
+          </div>
+
+          <div class="flex column gap-5">
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Role & access</div>
+              </div>
+              <div class="card__body">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm text-muted">Role</span>
+                  <span class="badge badge--primary" data-detail-role>Administrator</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm text-muted">Status</span>
+                  <span data-detail-status></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-muted">Two-factor auth</span>
+                  <span class="badge badge--success">Enabled</span>
+                </div>
+                <hr class="divider">
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="switch__track"></span>
+                  <span>Allow access to billing</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Skills</div>
+              </div>
+              <div class="card__body" id="user-skills"></div>
+            </section>
+
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Active sessions</div>
+              </div>
+              <div class="card__body" id="user-sessions"></div>
+            </section>
+
+            <section class="card danger-zone">
+              <div class="card__header">
+                <div class="card__title text-danger">Danger zone</div>
+              </div>
+              <div class="card__body">
+                <p class="text-sm text-muted">Suspending a user signs them out of every device and blocks new sessions.</p>
+                <button class="btn btn--outline-danger btn--block mt-4" type="button" data-action="toast" data-toast-title="Demo action" data-toast-type="warning" data-toast="Suspension flow is a demo action.">
+                  <span data-icon="alert-triangle"></span> Suspend user
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

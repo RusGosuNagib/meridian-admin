@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Meridian Admin</title>
+  <meta name="description" content="Personal profile with skills, active sessions and recent activity.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="profile">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Profile</h1>
+            <p>Your personal information, access and recent activity.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Profile export is not connected in this template.">
+              <span data-icon="download"></span> Export data
+            </button>
+            <button class="btn btn--primary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Profile editing is a demo action.">
+              <span data-icon="edit"></span> Edit profile
+            </button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="profile-head">
+            <span class="avatar avatar--xl" data-profile-avatar>AM</span>
+            <div class="profile-head__meta">
+              <div class="profile-head__name">
+                <h2 data-profile-name>Alex Morgan</h2>
+                <span class="badge badge--success">Active</span>
+                <span class="badge badge--primary" data-profile-role>Administrator</span>
+              </div>
+              <div class="profile-head__role">Operations · Management</div>
+              <div class="profile-head__facts">
+                <span><span data-icon="mail"></span> <span data-profile-email>alex.morgan@meridian.app</span></span>
+                <span><span data-icon="phone"></span> <span data-profile-phone>+1 (415) 555-0132</span></span>
+                <span><span data-icon="map-pin"></span> <span data-profile-location>San Francisco, US</span></span>
+                <span><span data-icon="calendar"></span> Joined <span data-profile-joined>January 1, 2026</span></span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn--secondary btn--sm" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Direct messages are not connected.">
+                <span data-icon="message-square"></span> Message
+              </button>
+              <a class="btn btn--sm btn--primary" href="settings.html">
+                <span data-icon="settings"></span> Settings
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div class="profile-grid mt-5">
+          <div class="flex column gap-5">
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">About</div>
+              </div>
+              <div class="card__body">
+                <p class="text-sm text-2" data-profile-bio>Operations lead focused on billing, access control and internal reporting.</p>
+                <div class="form-grid mt-4">
+                  <div class="field">
+                    <span class="field__label">Department</span>
+                    <span class="text-2">Operations</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">Reports to</span>
+                    <span class="text-2">Jordan Lee, COO</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">Languages</span>
+                    <span class="text-2">English, Russian</span>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">Timezone</span>
+                    <span class="text-2">Pacific Time (GMT-08:00)</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card__header">
+                <div>
+                  <div class="card__title">Recent activity</div>
+                  <div class="card__subtitle">Your latest actions in the workspace</div>
+                </div>
+                <a class="btn btn--sm btn--secondary" href="activity.html">See all</a>
+              </div>
+              <ul class="list" id="profile-activity"></ul>
+            </section>
+
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Assigned work</div>
+              </div>
+              <div class="card__body">
+                <div class="metric-row"><span>Open tasks</span><strong>7</strong></div>
+                <div class="metric-row"><span>In review</span><strong>2</strong></div>
+                <div class="metric-row"><span>Completed this month</span><strong>18</strong></div>
+                <div class="mt-4">
+                  <div class="flex items-center justify-between text-xs text-muted mb-2"><span>Monthly completion</span><strong class="text-2">78%</strong></div>
+                  <div class="progress"><div class="progress__bar progress__bar--success" data-value="78"></div></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="flex column gap-5">
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Skills</div>
+              </div>
+              <div class="card__body" id="profile-skills"></div>
+            </section>
+
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Active sessions</div>
+              </div>
+              <div class="card__body" id="profile-sessions"></div>
+            </section>
+
+            <section class="card danger-zone">
+              <div class="card__header">
+                <div class="card__title text-danger">Danger zone</div>
+              </div>
+              <div class="card__body">
+                <p class="text-sm text-muted">Deactivating your account signs you out everywhere and requires an administrator to restore access.</p>
+                <button class="btn btn--outline-danger btn--block mt-4" type="button" data-action="toast" data-toast-title="Demo action" data-toast-type="warning" data-toast="Account deactivation is a demo action.">
+                  <span data-icon="alert-triangle"></span> Deactivate account
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

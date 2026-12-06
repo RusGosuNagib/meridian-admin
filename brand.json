@@ -1,0 +1,30 @@
+{
+  "name": "Meridian Admin",
+  "shortName": "Meridian",
+  "tagline": "A clean corporate admin template",
+  "version": "1.0.0",
+  "colors": {
+    "light": {
+      "primary": "#2563eb",
+      "background": "#f3f5f8",
+      "surface": "#ffffff",
+      "text": "#1b2430",
+      "border": "#dfe4ea"
+    },
+    "dark": {
+      "primary": "#4f8cff",
+      "background": "#0e1319",
+      "surface": "#161c24",
+      "text": "#e7edf4",
+      "border": "#2a3440"
+    }
+  },
+  "fonts": {
+    "ui": "system-ui stack",
+    "mono": "ui-monospace stack"
+  },
+  "links": {
+    "repository": "https://github.com/RusGosuNagib/meridian-admin",
+    "documentation": "README.md"
+  }
+}

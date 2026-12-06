@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Meridian Admin</title>
+  <meta name="description" content="Workspace settings: profile, security, notifications, appearance and API keys.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="settings">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Settings</h1>
+            <p>Manage your profile, security, notifications and the visual theme.</p>
+          </div>
+          <div class="page-header__actions">
+            <a class="btn btn--secondary" href="profile.html">
+              <span data-icon="user"></span> View profile
+            </a>
+          </div>
+        </div>
+
+        <div class="settings-layout" data-tabs>
+          <nav class="card settings-nav" aria-label="Settings sections">
+            <button class="is-active" type="button" data-tab="profile" role="tab" aria-selected="true">
+              <span data-icon="user"></span> Profile
+            </button>
+            <button type="button" data-tab="security" role="tab" aria-selected="false">
+              <span data-icon="shield"></span> Security
+            </button>
+            <button type="button" data-tab="notifications" role="tab" aria-selected="false">
+              <span data-icon="bell"></span> Notifications
+            </button>
+            <button type="button" data-tab="appearance" role="tab" aria-selected="false">
+              <span data-icon="sun"></span> Appearance
+            </button>
+            <button type="button" data-tab="api-keys" role="tab" aria-selected="false">
+              <span data-icon="key"></span> API keys
+            </button>
+          </nav>
+
+          <div>
+            <section class="card" data-panel="profile" role="tabpanel">
+              <form data-validate data-success="Profile settings saved.">
+                <div class="card__header">
+                  <div>
+                    <div class="card__title">Profile</div>
+                    <div class="card__subtitle">Your personal details and public information</div>
+                  </div>
+                </div>
+                <div class="card__body">
+                  <div class="flex items-center gap-4 mb-5">
+                    <span class="avatar avatar--lg">AM</span>
+                    <div>
+                      <div class="fw-600 text-2">Profile photo</div>
+                      <div class="text-xs text-muted">Square image, at least 128×128 px.</div>
+                    </div>
+                    <button class="btn btn--sm btn--secondary ml-auto" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Photo upload is not connected in this template.">Change</button>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="field__label" for="settings-first">First name <span class="req">*</span></label>
+                      <input class="input" id="settings-first" type="text" value="Alex" required>
+                      <span class="field__error"></span>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="settings-last">Last name <span class="req">*</span></label>
+                      <input class="input" id="settings-last" type="text" value="Morgan" required>
+                      <span class="field__error"></span>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="settings-email">Email <span class="req">*</span></label>
+                      <input class="input" id="settings-email" type="email" value="alex.morgan@meridian.app" required data-validate-email>
+                      <span class="field__error"></span>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="settings-phone">Phone</label>
+                      <input class="input" id="settings-phone" type="tel" value="+1 (415) 555-0132">
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="settings-company">Company</label>
+                      <input class="input" id="settings-company" type="text" value="Meridian Labs">
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="settings-tz">Timezone</label>
+                      <select class="select" id="settings-tz">
+                        <option selected>Pacific Time (GMT-08:00)</option>
+                        <option>Eastern Time (GMT-05:00)</option>
+                        <option>UTC (GMT+00:00)</option>
+                        <option>Central European Time (GMT+01:00)</option>
+                      </select>
+                    </div>
+                    <div class="field field--full">
+                      <label class="field__label" for="settings-bio">Bio</label>
+                      <textarea class="textarea" id="settings-bio" rows="3">Operations lead focused on billing, access control and internal reporting.</textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <span class="text-xs text-muted">Last saved 3 days ago.</span>
+                  <button class="btn btn--primary" type="submit"><span data-icon="save"></span> Save profile</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" data-panel="security" role="tabpanel" hidden>
+              <div class="card__header">
+                <div>
+                  <div class="card__title">Security</div>
+                  <div class="card__subtitle">Password, two-factor authentication and sessions</div>
+                </div>
+              </div>
+              <div class="card__body">
+                <form data-validate data-success="Password updated." data-reset>
+                  <div class="settings-section">
+                    <h3>Change password</h3>
+                    <p>Use at least 12 characters with a mix of letters, numbers and symbols.</p>
+                    <div class="form-grid">
+                      <div class="field field--full">
+                        <label class="field__label" for="current-password">Current password <span class="req">*</span></label>
+                        <input class="input" id="current-password" type="password" autocomplete="current-password" required>
+                        <span class="field__error"></span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="new-password">New password <span class="req">*</span></label>
+                        <input class="input" id="new-password" type="password" autocomplete="new-password" required data-min="12">
+                        <span class="field__error"></span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="confirm-password">Confirm password <span class="req">*</span></label>
+                        <input class="input" id="confirm-password" type="password" autocomplete="new-password" required data-min="12">
+                        <span class="field__error"></span>
+                      </div>
+                    </div>
+                    <div class="form-actions">
+                      <button class="btn btn--primary" type="submit"><span data-icon="lock"></span> Update password</button>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="settings-section">
+                  <h3>Two-factor authentication</h3>
+                  <p>Require a one-time code from an authenticator app at sign-in.</p>
+                  <div class="flex items-center justify-between gap-4 wrap">
+                    <label class="switch">
+                      <input type="checkbox" checked>
+                      <span class="switch__track"></span>
+                      <span>Authenticator app enabled</span>
+                    </label>
+                    <button class="btn btn--sm btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Recovery codes are a demo action.">View recovery codes</button>
+                  </div>
+                </div>
+
+                <div class="settings-section">
+                  <h3>Active sessions</h3>
+                  <p>Devices currently signed in to your account.</p>
+                  <div class="session-row">
+                    <span class="session-row__icon"><span data-icon="laptop"></span></span>
+                    <div class="session-row__body"><strong>MacBook Pro <span class="badge badge--success">Current</span></strong><span>Chrome · San Francisco, US · Active now</span></div>
+                  </div>
+                  <div class="session-row">
+                    <span class="session-row__icon"><span data-icon="smartphone"></span></span>
+                    <div class="session-row__body"><strong>iPhone 15</strong><span>Safari · San Francisco, US · 2 hours ago</span></div>
+                    <button class="btn btn--sm btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Session revocation is a demo action.">Revoke</button>
+                  </div>
+                  <div class="session-row">
+                    <span class="session-row__icon"><span data-icon="monitor"></span></span>
+                    <div class="session-row__body"><strong>Windows workstation</strong><span>Edge · Austin, US · Yesterday</span></div>
+                    <button class="btn btn--sm btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Session revocation is a demo action.">Revoke</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card" data-panel="notifications" role="tabpanel" hidden>
+              <form data-validate data-success="Notification preferences saved.">
+                <div class="card__header">
+                  <div>
+                    <div class="card__title">Notifications</div>
+                    <div class="card__subtitle">Choose which events reach you and where</div>
+                  </div>
+                </div>
+                <div class="card__body">
+                  <div class="settings-section">
+                    <h3>Email notifications</h3>
+                    <p>Sent to alex.morgan@meridian.app.</p>
+                    <div class="check-list">
+                      <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Billing and payments</span></label>
+                      <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Security alerts</span></label>
+                      <label class="switch"><input type="checkbox"><span class="switch__track"></span><span>Weekly operations digest</span></label>
+                      <label class="switch"><input type="checkbox"><span class="switch__track"></span><span>Product updates</span></label>
+                    </div>
+                  </div>
+                  <div class="settings-section">
+                    <h3>In-app notifications</h3>
+                    <p>Shown in the bell menu and notification center.</p>
+                    <div class="check-list">
+                      <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>New team members</span></label>
+                      <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Overdue invoices</span></label>
+                      <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Storage thresholds</span></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <span class="text-xs text-muted">Critical security alerts cannot be disabled.</span>
+                  <button class="btn btn--primary" type="submit"><span data-icon="save"></span> Save preferences</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" data-panel="appearance" role="tabpanel" hidden>
+              <div class="card__header">
+                <div>
+                  <div class="card__title">Appearance</div>
+                  <div class="card__subtitle">Theme and interface density</div>
+                </div>
+              </div>
+              <div class="card__body">
+                <div class="settings-section">
+                  <h3>Color theme</h3>
+                  <p>Choose light, dark, or follow the operating system setting.</p>
+                  <div class="theme-options">
+                    <button class="theme-option" type="button" data-theme-option="light">
+                      <span class="theme-option__preview"><span class="tp-side"></span><span class="tp-main"><span class="tp-card"></span></span></span>
+                      <span class="theme-option__label">Light</span>
+                      <span class="theme-option__hint">Bright surfaces, dark text</span>
+                    </button>
+                    <button class="theme-option" type="button" data-theme-option="dark">
+                      <span class="theme-option__preview theme-option--dark"><span class="tp-side"></span><span class="tp-main"><span class="tp-card"></span></span></span>
+                      <span class="theme-option__label">Dark</span>
+                      <span class="theme-option__hint">Graphite surfaces, light text</span>
+                    </button>
+                    <button class="theme-option" type="button" data-theme-option="system">
+                      <span class="theme-option__preview theme-option--system"><span class="tp-side"></span><span class="tp-main"><span class="tp-card"></span></span></span>
+                      <span class="theme-option__label">System</span>
+                      <span class="theme-option__hint">Follow OS preference</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="settings-section">
+                  <h3>Localization</h3>
+                  <p>Interface language and number formatting.</p>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="field__label" for="ui-language">Language</label>
+                      <select class="select" id="ui-language">
+                        <option selected>English</option>
+                        <option>Русский</option>
+                        <option>Deutsch</option>
+                        <option>Français</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="number-format">Number format</label>
+                      <select class="select" id="number-format">
+                        <option selected>English (1,234.56)</option>
+                        <option>European (1.234,56)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-section">
+                  <h3>Interface density</h3>
+                  <p>Compact mode reduces table row height and spacing.</p>
+                  <div class="segmented" role="group" aria-label="Density">
+                    <button class="is-active" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Comfortable spacing is active.">Comfortable</button>
+                    <button type="button" data-action="toast" data-toast-title="Demo action" data-toast="Compact density is a demo action.">Compact</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card__footer">
+                <span class="text-xs text-muted">Theme changes apply instantly and are saved per browser.</span>
+              </div>
+            </section>
+
+            <section class="card" data-panel="api-keys" role="tabpanel" hidden>
+              <div class="card__header">
+                <div>
+                  <div class="card__title">API keys</div>
+                  <div class="card__subtitle">Programmatic access to the workspace</div>
+                </div>
+                <button class="btn btn--sm btn--primary" type="button" id="generate-key"><span data-icon="plus"></span> Generate key</button>
+              </div>
+              <div class="card__body">
+                <div class="alert alert--warning">
+                  <span data-icon="alert-triangle"></span>
+                  <div><span class="alert__title">Keep keys private</span> Keys grant full access to the demo workspace. Store them in a secret manager.</div>
+                </div>
+                <div class="mt-4" id="api-keys"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

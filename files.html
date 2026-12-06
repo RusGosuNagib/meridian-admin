@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files · Meridian Admin</title>
+  <meta name="description" content="File manager with folders, search, upload and storage usage.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="files">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Files</h1>
+            <p>Shared workspace storage. Uploads in this demo are added to the local list only.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Folder creation is not connected in this template.">
+              <span data-icon="folder"></span> New folder
+            </button>
+            <label class="btn btn--primary" for="file-input">
+              <span data-icon="upload"></span> Upload file
+            </label>
+            <input class="sr-only" id="file-input" type="file" multiple>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="card span-8">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Folders</div>
+                <div class="card__subtitle">Organize shared files by team</div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="folder-row" id="folder-grid"></div>
+            </div>
+          </section>
+
+          <section class="card span-4">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Storage</div>
+                <div class="card__subtitle">Business plan · 50 GB</div>
+              </div>
+              <span class="badge badge--warning">78% used</span>
+            </div>
+            <div class="card__body">
+              <div class="flex items-center justify-between mb-2 text-xs text-muted">
+                <span>39.2 GB used</span>
+                <span>10.8 GB free</span>
+              </div>
+              <div class="progress progress--lg"><div class="progress__bar" data-value="78"></div></div>
+              <div class="storage-box mt-4">
+                <div class="metric-row"><span>Documents</span><strong>18.4 GB</strong></div>
+                <div class="metric-row"><span>Images</span><strong>12.1 GB</strong></div>
+                <div class="metric-row"><span>Archives</span><strong>7.4 GB</strong></div>
+                <div class="metric-row"><span>Other</span><strong>1.3 GB</strong></div>
+              </div>
+              <button class="btn btn--secondary btn--block mt-4" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Plan upgrades are not connected in this template.">
+                <span data-icon="zap"></span> Upgrade storage
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <section class="card mt-5">
+          <div class="card__header card__header--wrap">
+            <div>
+              <div class="card__title">Files <span class="badge" data-file-count>0</span></div>
+              <div class="card__subtitle">Recently modified assets and documents</div>
+            </div>
+            <div class="table-toolbar__search">
+              <span data-icon="search"></span>
+              <input class="input" type="search" id="file-search" placeholder="Search files…" aria-label="Search files">
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="dropzone" id="dropzone">
+              <span data-icon="upload" data-icon-size="28"></span>
+              <strong>Drop files here or click to upload</strong>
+              <small>Any file type up to 25 MB in this demo</small>
+            </div>
+
+            <div class="file-grid mt-5" id="file-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

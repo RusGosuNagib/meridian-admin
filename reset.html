@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset password · Meridian Admin</title>
+  <meta name="description" content="Choose a new password for the Meridian Admin workspace.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="reset">
+  <div class="auth-body">
+    <aside class="auth-aside">
+      <a class="auth-aside__brand" href="index.html">
+        <span class="brand-mark"><span data-icon="logo"></span></span>
+        Meridian Admin
+      </a>
+      <div class="auth-aside__body">
+        <h1>Choose a strong password.</h1>
+        <p>Use a unique password you do not reuse anywhere else. A password manager makes this easy.</p>
+        <ul class="auth-points">
+          <li><span data-icon="check-circle"></span> At least 12 characters</li>
+          <li><span data-icon="check-circle"></span> Mix letters, numbers and symbols</li>
+          <li><span data-icon="check-circle"></span> Signing out all sessions is recommended</li>
+        </ul>
+      </div>
+      <div class="auth-aside__footer">© 2026 Meridian Labs. Internal demo build.</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="auth-logo" href="index.html">
+          <span class="brand-mark"><span data-icon="logo"></span></span>
+          Meridian
+        </a>
+
+        <div class="auth-head">
+          <h1>Set a new password</h1>
+          <p>Your reset link is valid for 30 minutes.</p>
+        </div>
+
+        <form class="auth-form" data-validate data-auth="reset" data-success="Password updated. Redirecting to sign in…" data-redirect="login.html">
+          <div class="field">
+            <label class="field__label" for="reset-password">New password <span class="req">*</span></label>
+            <div class="input-icon">
+              <span data-icon="lock"></span>
+              <input class="input" id="reset-password" name="password" type="password" autocomplete="new-password" required data-min="12">
+              <button class="input-icon__action" type="button" data-password-toggle aria-label="Show password"><span data-icon="eye"></span></button>
+            </div>
+            <span class="field__hint">At least 12 characters.</span>
+            <span class="field__error"></span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="reset-confirm">Confirm password <span class="req">*</span></label>
+            <div class="input-icon">
+              <span data-icon="lock"></span>
+              <input class="input" id="reset-confirm" name="confirm" type="password" autocomplete="new-password" required data-min="12">
+              <button class="input-icon__action" type="button" data-password-toggle aria-label="Show password"><span data-icon="eye"></span></button>
+            </div>
+            <span class="field__error"></span>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Update password</button>
+        </form>
+
+        <div class="auth-foot">
+          <a href="login.html">Back to sign in</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components · Meridian Admin</title>
+  <meta name="description" content="Buttons, badges, alerts, tabs, accordions, modals, toasts and other UI components.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="components">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Components</h1>
+            <p>A small, consistent set of UI primitives used across the template. All interactive examples work without a build step.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-tooltip="Open the component index">
+              <span data-icon="list"></span> Index
+            </button>
+            <a class="btn btn--primary" href="pages.html">
+              <span data-icon="external-link"></span> All pages
+            </a>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Buttons</div>
+            </div>
+            <div class="card__body">
+              <div class="demo-label">Variants</div>
+              <div class="demo-row">
+                <button class="btn btn--primary" type="button">Primary</button>
+                <button class="btn btn--secondary" type="button">Secondary</button>
+                <button class="btn btn--ghost" type="button">Ghost</button>
+                <button class="btn btn--success" type="button">Success</button>
+                <button class="btn btn--danger" type="button">Danger</button>
+                <button class="btn btn--outline-danger" type="button">Outline</button>
+                <button class="btn btn--primary" type="button" disabled>Disabled</button>
+              </div>
+              <div class="demo-label mt-5">With icons</div>
+              <div class="demo-row">
+                <button class="btn btn--primary" type="button"><span data-icon="plus"></span> Create</button>
+                <button class="btn btn--secondary" type="button"><span data-icon="download"></span> Export</button>
+                <button class="btn btn--secondary btn--icon" type="button" aria-label="Settings"><span data-icon="settings"></span></button>
+                <button class="btn btn--ghost btn--icon" type="button" aria-label="More"><span data-icon="more-horizontal"></span></button>
+              </div>
+              <div class="demo-label mt-5">Sizes</div>
+              <div class="demo-row">
+                <button class="btn btn--primary btn--sm" type="button">Small</button>
+                <button class="btn btn--primary" type="button">Default</button>
+                <button class="btn btn--primary btn--lg" type="button">Large</button>
+                <button class="btn btn--primary btn--block" type="button">Block button</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Badges & avatars</div>
+            </div>
+            <div class="card__body">
+              <div class="demo-label">Badges</div>
+              <div class="demo-row">
+                <span class="badge">Neutral</span>
+                <span class="badge badge--primary">Primary</span>
+                <span class="badge badge--success">Success</span>
+                <span class="badge badge--warning">Warning</span>
+                <span class="badge badge--danger">Danger</span>
+                <span class="badge badge--info">Info</span>
+                <span class="badge badge--success badge--dot">Online</span>
+              </div>
+              <div class="demo-label mt-5">Chips</div>
+              <div class="demo-row">
+                <span class="chip">Design <button type="button" aria-label="Remove"><span data-icon="x"></span></button></span>
+                <span class="chip">Billing <button type="button" aria-label="Remove"><span data-icon="x"></span></button></span>
+                <span class="chip">Engineering <button type="button" aria-label="Remove"><span data-icon="x"></span></button></span>
+              </div>
+              <div class="demo-label mt-5">Avatars</div>
+              <div class="demo-row">
+                <span class="avatar avatar--sm">AM</span>
+                <span class="avatar">OB</span>
+                <span class="avatar avatar--lg avatar--green">MC</span>
+                <span class="avatar avatar--lg avatar--orange">SH</span>
+                <span class="avatar avatar--lg avatar--red">PN</span>
+                <span class="avatar-group">
+                  <span class="avatar avatar--sm">AM</span>
+                  <span class="avatar avatar--sm avatar--green">OB</span>
+                  <span class="avatar avatar--sm avatar--orange">MC</span>
+                  <span class="avatar avatar--sm avatar--slate">+4</span>
+                </span>
+              </div>
+              <div class="demo-label mt-5">Keycaps</div>
+              <div class="demo-row">
+                <span class="kbd">⌘</span><span class="kbd">K</span>
+                <span class="kbd">Ctrl</span><span class="kbd">Enter</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid mt-5">
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Alerts</div>
+            </div>
+            <div class="card__body">
+              <div class="demo-row column items-start gap-3">
+                <div class="alert alert--info">
+                  <span data-icon="info"></span>
+                  <div><span class="alert__title">Information</span> Your export will be ready in a few seconds.</div>
+                </div>
+                <div class="alert alert--success">
+                  <span data-icon="check-circle"></span>
+                  <div><span class="alert__title">Saved</span> All changes were stored successfully.</div>
+                </div>
+                <div class="alert alert--warning">
+                  <span data-icon="alert-triangle"></span>
+                  <div><span class="alert__title">Check your plan</span> Storage is at 78% of the current limit.</div>
+                </div>
+                <div class="alert alert--danger">
+                  <span data-icon="alert-circle"></span>
+                  <div><span class="alert__title">Payment failed</span> Update the card to avoid service interruption.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Progress & metrics</div>
+            </div>
+            <div class="card__body">
+              <div class="demo-label">Progress bars</div>
+              <div class="progress"><div class="progress__bar" data-value="64"></div></div>
+              <div class="progress progress--sm mt-3"><div class="progress__bar progress__bar--success" data-value="82"></div></div>
+              <div class="progress mt-3"><div class="progress__bar progress__bar--warning" data-value="46"></div></div>
+              <div class="progress progress--lg mt-3"><div class="progress__bar progress__bar--danger" data-value="23"></div></div>
+              <div class="demo-label mt-5">Metrics</div>
+              <div class="metric-row"><span>Active sessions</span><strong>1,284</strong></div>
+              <div class="metric-row"><span>Storage used</span><strong>78%</strong></div>
+              <div class="metric-row"><span>Monthly spend</span><strong>$2,490</strong></div>
+              <div class="metric-row"><span>Open tickets</span><strong>12</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid mt-5">
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Tabs</div>
+            </div>
+            <div class="card__body" data-tabs>
+              <div class="tabs" role="tablist" aria-label="Example tabs">
+                <button class="tab is-active" type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+                <button class="tab" type="button" role="tab" data-tab="billing" aria-selected="false">Billing</button>
+                <button class="tab" type="button" role="tab" data-tab="security" aria-selected="false">Security</button>
+              </div>
+              <div class="tab-panel is-active" data-panel="overview">
+                <p class="text-sm text-2">The overview tab shows general workspace information. Tabs are plain buttons and work on any breakpoint.</p>
+              </div>
+              <div class="tab-panel" data-panel="billing" hidden>
+                <p class="text-sm text-2">Billing tab content. Replace this panel with a billing summary or invoice list.</p>
+              </div>
+              <div class="tab-panel" data-panel="security" hidden>
+                <p class="text-sm text-2">Security tab content. Use it for password, session and API key settings.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Accordion</div>
+            </div>
+            <div class="card__body">
+              <div class="accordion">
+                <details open>
+                  <summary>How do I switch the theme?</summary>
+                  <div class="accordion__body">Use the sun/moon button in the topbar, or open Settings → Appearance and pick Light, Dark or System.</div>
+                </details>
+                <details>
+                  <summary>Where is the demo data stored?</summary>
+                  <div class="accordion__body">Everything lives in <code>assets/js/data.js</code>. No network requests are made by the template.</div>
+                </details>
+                <details>
+                  <summary>Can I connect a backend?</summary>
+                  <div class="accordion__body">Yes. Replace the page renderers in <code>assets/js/app.js</code> with fetch calls and keep the same markup and components.</div>
+                </details>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid mt-5">
+          <section class="card span-4">
+            <div class="card__header">
+              <div class="card__title">Dropdown</div>
+            </div>
+            <div class="card__body">
+              <div class="dropdown">
+                <button class="btn btn--secondary" type="button" data-dropdown-toggle aria-haspopup="true" aria-expanded="false">
+                  <span data-icon="settings"></span> Actions <span data-icon="chevron-down"></span>
+                </button>
+                <div class="dropdown__menu dropdown__menu--left">
+                  <div class="dropdown__header">Bulk actions</div>
+                  <button class="dropdown__item" type="button"><span data-icon="download"></span> Export selection</button>
+                  <button class="dropdown__item" type="button"><span data-icon="edit"></span> Edit details</button>
+                  <button class="dropdown__item" type="button"><span data-icon="copy"></span> Duplicate</button>
+                  <div class="dropdown__divider"></div>
+                  <button class="dropdown__item is-danger" type="button"><span data-icon="trash"></span> Delete</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card span-4">
+            <div class="card__header">
+              <div class="card__title">Pagination</div>
+            </div>
+            <div class="card__body">
+              <div class="pagination">
+                <button class="page-btn" type="button" disabled aria-label="Previous"><span data-icon="chevron-left"></span></button>
+                <button class="page-btn is-active" type="button">1</button>
+                <button class="page-btn" type="button">2</button>
+                <button class="page-btn" type="button">3</button>
+                <button class="page-btn" type="button" aria-label="Next"><span data-icon="chevron-right"></span></button>
+              </div>
+              <p class="text-xs text-muted mt-3">Used by the tables page along with page-size selection.</p>
+            </div>
+          </section>
+
+          <section class="card span-4">
+            <div class="card__header">
+              <div class="card__title">Overlays</div>
+            </div>
+            <div class="card__body">
+              <div class="demo-row">
+                <button class="btn btn--primary btn--sm" type="button" data-modal-open="demo-modal">
+                  <span data-icon="layers"></span> Open modal
+                </button>
+                <button class="btn btn--secondary btn--sm" type="button" data-action="toast" data-toast-title="Saved" data-toast="This is a success toast." data-toast-type="success">
+                  Show toast
+                </button>
+                <button class="btn btn--secondary btn--sm" type="button" data-action="toast" data-toast-title="Heads up" data-toast="This is a warning toast." data-toast-type="warning">
+                  Warning
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid mt-5">
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Empty state</div>
+            </div>
+            <div class="card__body card__body--flush">
+              <div class="empty">
+                <div class="empty__icon"><span data-icon="inbox"></span></div>
+                <h3>No results found</h3>
+                <p>Try adjusting the search or filters to find what you need.</p>
+                <button class="btn btn--secondary btn--sm mt-4" type="button"><span data-icon="refresh"></span> Reset filters</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card span-6">
+            <div class="card__header">
+              <div class="card__title">Skeleton loading</div>
+            </div>
+            <div class="card__body">
+              <div class="flex items-center gap-3">
+                <div class="skeleton" style="width: 44px; height: 44px; border-radius: 50%;"></div>
+                <div class="grow">
+                  <div class="skeleton" style="width: 40%; height: 12px;"></div>
+                  <div class="skeleton mt-2" style="width: 65%; height: 10px;"></div>
+                </div>
+              </div>
+              <div class="skeleton mt-5" style="width: 100%; height: 10px;"></div>
+              <div class="skeleton mt-2" style="width: 92%; height: 10px;"></div>
+              <div class="skeleton mt-2" style="width: 84%; height: 10px;"></div>
+              <div class="skeleton mt-5" style="width: 32%; height: 28px; border-radius: 6px;"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" aria-hidden="true">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <div class="modal__title" id="demo-modal-title">Confirm an action</div>
+          <div class="modal__subtitle">This modal is included in every page pattern.</div>
+        </div>
+        <button class="modal__close" type="button" data-modal-close aria-label="Close dialog"><span data-icon="x"></span></button>
+      </div>
+      <div class="modal__body">
+        <p class="text-sm text-2">Modals close on the backdrop, the Escape key, or any element with a <code>data-modal-close</code> attribute.</p>
+        <div class="field mt-4">
+          <label class="field__label" for="modal-note">Add a note</label>
+          <input class="input" id="modal-note" type="text" placeholder="Optional">
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" type="button" data-modal-close>Cancel</button>
+        <button class="btn btn--primary" type="button" data-modal-close data-action="toast" data-toast-title="Confirmed" data-toast="The demo action was confirmed." data-toast-type="success">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

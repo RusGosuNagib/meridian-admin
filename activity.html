@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity · Meridian Admin</title>
+  <meta name="description" content="Audit log with searchable, filterable activity entries.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="activity">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Activity</h1>
+            <p>Workspace audit log. Filter by event type or search across users, actions and targets.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Audit export is not connected in this template.">
+              <span data-icon="download"></span> Export log
+            </button>
+            <a class="btn btn--primary" href="settings.html">
+              <span data-icon="shield"></span> Security settings
+            </a>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat">
+            <div class="stat__top"><span class="stat__label">Events today</span><span class="stat__icon"><span data-icon="activity"></span></span></div>
+            <span class="stat__value">148</span>
+            <span class="stat__meta"><span class="stat__delta"><span data-icon="trending-up"></span>+12</span><span>vs yesterday</span></span>
+          </article>
+          <article class="stat">
+            <div class="stat__top"><span class="stat__label">Failed sign-ins</span><span class="stat__icon stat__icon--warning"><span data-icon="alert-triangle"></span></span></div>
+            <span class="stat__value">3</span>
+            <span class="stat__meta"><span class="text-muted">from 2 IP addresses</span></span>
+          </article>
+          <article class="stat">
+            <div class="stat__top"><span class="stat__label">Admin actions</span><span class="stat__icon"><span data-icon="shield"></span></span></div>
+            <span class="stat__value">24</span>
+            <span class="stat__meta"><span class="text-muted">in the last 24 hours</span></span>
+          </article>
+          <article class="stat">
+            <div class="stat__top"><span class="stat__label">Retention</span><span class="stat__icon stat__icon--success"><span data-icon="archive"></span></span></div>
+            <span class="stat__value">90 days</span>
+            <span class="stat__meta"><span class="text-muted">Business plan policy</span></span>
+          </article>
+        </div>
+
+        <section class="card mt-5">
+          <div class="filter-bar">
+            <div class="filter-bar__search">
+              <span data-icon="search"></span>
+              <input class="input" type="search" id="activity-search" placeholder="Search activity…" aria-label="Search activity">
+            </div>
+            <select class="select" id="activity-type" aria-label="Filter by event type">
+              <option value="all">All events</option>
+              <option value="success">Success</option>
+              <option value="info">Information</option>
+              <option value="warning">Warning</option>
+              <option value="danger">Critical</option>
+            </select>
+            <span class="text-xs text-muted ml-auto"><strong class="text-2" data-activity-count>0</strong> events</span>
+          </div>
+          <div id="activity-feed"></div>
+        </section>
+
+        <div class="alert alert--info mt-5">
+          <span data-icon="info"></span>
+          <div>
+            <span class="alert__title">Audit retention</span>
+            The demo log is generated locally. Use an append-only audit store in production and never log secrets or full tokens.
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users · Meridian Admin</title>
+  <meta name="description" content="User directory with roles, statuses, filters and invitations.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="users">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Users</h1>
+            <p>Manage workspace members, roles and access status. Invitations expire after seven days.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="User export is not connected in this template.">
+              <span data-icon="download"></span> Export
+            </button>
+            <button class="btn btn--primary" type="button" data-modal-open="invite-modal">
+              <span data-icon="user-plus"></span> Invite user
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="user-stats"></div>
+
+        <section class="card mt-5" data-table-root>
+          <div class="table-toolbar">
+            <div class="table-toolbar__search">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="Search users…" aria-label="Search users" data-table-search>
+            </div>
+            <select class="select" aria-label="Filter by role" data-table-filter data-filter-key="role">
+              <option value="all">All roles</option>
+              <option value="administrator">Administrator</option>
+              <option value="manager">Manager</option>
+              <option value="analyst">Analyst</option>
+              <option value="editor">Editor</option>
+              <option value="viewer">Viewer</option>
+            </select>
+            <select class="select" aria-label="Filter by status" data-table-filter data-filter-key="status">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="invited">Invited</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" data-table>
+              <thead>
+                <tr>
+                  <th data-sort-key="user" data-sort-type="text">User</th>
+                  <th data-sort-key="role" data-sort-type="text">Role</th>
+                  <th data-sort-key="team" data-sort-type="text">Team</th>
+                  <th data-sort-key="status" data-sort-type="text">Status</th>
+                  <th data-sort-key="joined" data-sort-type="date">Joined</th>
+                  <th data-sort-key="last" data-sort-type="text">Last active</th>
+                  <th class="cell-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="table-footer__info" data-table-info></div>
+            <div class="flex items-center gap-3 wrap">
+              <label class="flex items-center gap-2 text-xs text-muted">
+                Rows
+                <select class="select select--sm" aria-label="Rows per page" data-page-size>
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="all">All</option>
+                </select>
+              </label>
+              <div class="pagination" data-pagination></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="invite-modal" role="dialog" aria-modal="true" aria-labelledby="invite-title" aria-hidden="true">
+    <div class="modal__dialog">
+      <form data-validate data-success="Invitation sent to the new member." data-close-modal>
+        <div class="modal__header">
+          <div>
+            <div class="modal__title" id="invite-title">Invite a team member</div>
+            <div class="modal__subtitle">They will receive an email with a sign-up link.</div>
+          </div>
+          <button class="modal__close" type="button" data-modal-close aria-label="Close dialog"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="field field--full">
+              <label class="field__label" for="invite-email">Work email <span class="req">*</span></label>
+              <input class="input" id="invite-email" name="email" type="email" placeholder="name@company.com" required data-validate-email>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="invite-role">Role</label>
+              <select class="select" id="invite-role" name="role">
+                <option>Viewer</option>
+                <option>Editor</option>
+                <option selected>Analyst</option>
+                <option>Manager</option>
+                <option>Administrator</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="invite-team">Team</label>
+              <select class="select" id="invite-team" name="team">
+                <option>Engineering</option>
+                <option selected>Design</option>
+                <option>Sales</option>
+                <option>Support</option>
+                <option>Finance</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label class="field__label" for="invite-note">Personal note</label>
+              <textarea class="textarea" id="invite-note" name="note" rows="3" placeholder="Optional message…"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--secondary" type="button" data-modal-close>Cancel</button>
+          <button class="btn btn--primary" type="submit">
+            <span data-icon="send"></span> Send invitation
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

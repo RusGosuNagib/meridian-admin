@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locked · Meridian Admin</title>
+  <meta name="description" content="Unlock the Meridian Admin demo session.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="lock">
+  <div class="auth-body">
+    <aside class="auth-aside">
+      <a class="auth-aside__brand" href="index.html">
+        <span class="brand-mark"><span data-icon="logo"></span></span>
+        Meridian Admin
+      </a>
+      <div class="auth-aside__body">
+        <h1>Your session is locked.</h1>
+        <p>This screen appears after a period of inactivity. Unlock with your password to continue where you left off.</p>
+        <ul class="auth-points">
+          <li><span data-icon="lock"></span> No data is sent while the session is locked</li>
+          <li><span data-icon="lock"></span> Keyboard focus stays inside this card</li>
+          <li><span data-icon="lock"></span> Sign in again if the password is unknown</li>
+        </ul>
+      </div>
+      <div class="auth-aside__footer">© 2026 Meridian Labs. Internal demo build.</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="text-center">
+          <span class="avatar avatar--xl">AM</span>
+          <div class="auth-head mt-4">
+            <h1 data-lock-name>Alex Morgan</h1>
+            <p data-lock-email>alex.morgan@meridian.app</p>
+          </div>
+        </div>
+
+        <form class="auth-form" data-validate data-auth="lock" data-success="Session unlocked. Redirecting…" data-redirect="index.html">
+          <div class="field">
+            <label class="field__label" for="lock-password">Password <span class="req">*</span></label>
+            <div class="input-icon">
+              <span data-icon="lock"></span>
+              <input class="input" id="lock-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+              <button class="input-icon__action" type="button" data-password-toggle aria-label="Show password"><span data-icon="eye"></span></button>
+            </div>
+            <span class="field__error"></span>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Unlock session</button>
+        </form>
+
+        <div class="auth-foot">
+          Not you? <a href="login.html">Sign in with another account</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

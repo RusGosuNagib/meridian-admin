@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications · Meridian Admin</title>
+  <meta name="description" content="Notification center with unread filters, mark-all and per-item actions.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="notifications">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Notifications</h1>
+            <p>Payment events, security alerts and workspace updates in one place.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="mark-all-read">
+              <span data-icon="check"></span> Mark all read
+            </button>
+            <a class="btn btn--primary" href="settings.html">
+              <span data-icon="settings"></span> Preferences
+            </a>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="card span-8">
+            <div class="card__header card__header--wrap">
+              <div>
+                <div class="card__title">Notification center</div>
+                <div class="card__subtitle"><span data-notification-unread>0</span> unread notifications</div>
+              </div>
+              <div class="segmented" role="group" aria-label="Filter notifications">
+                <button class="is-active" type="button" data-notif-filter="all">All</button>
+                <button type="button" data-notif-filter="unread">Unread</button>
+                <button type="button" data-notif-filter="read">Read</button>
+              </div>
+            </div>
+            <div id="notification-list"></div>
+          </section>
+
+          <aside class="span-4">
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Delivery channels</div>
+              </div>
+              <div class="card__body">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm text-2">In-app</span>
+                  <span class="badge badge--success">Enabled</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm text-2">Email</span>
+                  <span class="badge badge--success">Enabled</span>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm text-2">Weekly digest</span>
+                  <span class="badge">Disabled</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-2">Security alerts</span>
+                  <span class="badge badge--warning">Always on</span>
+                </div>
+                <a class="btn btn--secondary btn--block mt-4" href="settings.html">
+                  <span data-icon="sliders"></span> Manage preferences
+                </a>
+              </div>
+            </section>
+
+            <section class="card mt-5">
+              <div class="card__header">
+                <div class="card__title">Quiet hours</div>
+              </div>
+              <div class="card__body">
+                <p class="text-sm text-muted">Non-critical notifications are muted between 20:00 and 08:00 in your local timezone.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="badge badge--primary">20:00 – 08:00</span>
+                  <span class="text-xs text-muted">Pacific Time</span>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

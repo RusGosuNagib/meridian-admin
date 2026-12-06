@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Meridian Admin</title>
+  <meta name="description" content="Meridian Admin — a clean, responsive corporate dashboard template with light and dark themes.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Dashboard</h1>
+            <p>Welcome back, <span data-user-first-name>Alex</span>. Here is what is happening across the workspace today.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Report export is not connected in this template.">
+              <span data-icon="download"></span> Export
+            </button>
+            <a class="btn btn--primary" href="tables.html">
+              <span data-icon="plus"></span> New report
+            </a>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="kpi-grid"></div>
+
+        <div class="dash-grid mt-5">
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Revenue</div>
+                <div class="card__subtitle">Monthly performance, last 12 months</div>
+              </div>
+              <div class="legend-inline">
+                <span><i class="dot"></i> Revenue</span>
+                <span><i class="dot dot--warning"></i> Expenses</span>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="chart" data-chart="revenue" data-chart-height="270" aria-label="Revenue versus expenses chart"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Traffic sources</div>
+                <div class="card__subtitle">Share of sessions this month</div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="chart" data-chart="traffic" data-chart-height="230" aria-label="Traffic sources chart"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="dash-grid mt-5">
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Recent orders</div>
+                <div class="card__subtitle">Latest payments across all channels</div>
+              </div>
+              <a class="btn btn--sm btn--secondary" href="tables.html">View all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--dashboard-orders">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th class="text-right">Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Monthly goals</div>
+                <div class="card__subtitle">Progress toward December targets</div>
+              </div>
+            </div>
+            <div class="card__body" id="goals-list"></div>
+            <div class="card__footer">
+              <span class="text-xs text-muted">Updated 8 minutes ago</span>
+              <a class="text-xs fw-600" href="charts.html">Open analytics</a>
+            </div>
+          </section>
+        </div>
+
+        <div class="dash-grid mt-5">
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Recent activity</div>
+                <div class="card__subtitle">Actions from your team in the last 48 hours</div>
+              </div>
+              <a class="btn btn--sm btn--secondary" href="activity.html">Audit log</a>
+            </div>
+            <ul class="list" id="activity-list"></ul>
+          </section>
+
+          <section class="card">
+            <div class="card__header">
+              <div class="card__title">Quick actions</div>
+            </div>
+            <div class="card__body">
+              <div class="quick-list">
+                <a class="quick-item" href="users.html">
+                  <span class="quick-item__icon"><span data-icon="user-plus"></span></span>
+                  Invite a team member
+                  <span class="quick-item__arrow"><span data-icon="chevron-right"></span></span>
+                </a>
+                <a class="quick-item" href="invoices.html">
+                  <span class="quick-item__icon"><span data-icon="credit-card"></span></span>
+                  Create an invoice
+                  <span class="quick-item__arrow"><span data-icon="chevron-right"></span></span>
+                </a>
+                <a class="quick-item" href="files.html">
+                  <span class="quick-item__icon"><span data-icon="upload"></span></span>
+                  Upload a file
+                  <span class="quick-item__arrow"><span data-icon="chevron-right"></span></span>
+                </a>
+                <a class="quick-item" href="settings.html">
+                  <span class="quick-item__icon"><span data-icon="shield"></span></span>
+                  Review security settings
+                  <span class="quick-item__arrow"><span data-icon="chevron-right"></span></span>
+                </a>
+              </div>
+            </div>
+            <div class="card__footer">
+              <span class="text-xs text-muted">Shortcuts update with your role</span>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice · Meridian Admin</title>
+  <meta name="description" content="Printable invoice detail page with line items and totals.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="invoice">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <a class="text-xs text-muted" href="invoices.html">← Back to invoices</a>
+            <h1>Invoice</h1>
+            <p>Review, print or send the invoice to the client.</p>
+          </div>
+          <div class="page-header__actions no-print">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="PDF export is not connected in this template.">
+              <span data-icon="download"></span> Download PDF
+            </button>
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Sending invoices is not connected in this template.">
+              <span data-icon="send"></span> Send
+            </button>
+            <button class="btn btn--primary" type="button" data-action="print">
+              <span data-icon="printer"></span> Print
+            </button>
+          </div>
+        </div>
+
+        <section class="card invoice-doc">
+          <div class="card__body">
+            <div class="invoice-doc__top">
+              <div class="invoice-doc__brand">
+                <span class="brand-mark"><span data-icon="logo"></span></span>
+                <div>
+                  <div class="fw-700 text-md">Meridian Labs</div>
+                  <div class="text-xs text-muted">445 Market Street, Suite 900</div>
+                  <div class="text-xs text-muted">San Francisco, CA 94105</div>
+                </div>
+              </div>
+              <div class="invoice-doc__number">
+                <h2>Invoice <span data-invoice-number>INV-2026-0142</span></h2>
+                <div data-invoice-status></div>
+                <p class="mt-2">Issued <span data-invoice-issued>—</span></p>
+                <p>Due <span data-invoice-due>—</span></p>
+              </div>
+            </div>
+
+            <div class="invoice-doc__parties">
+              <div>
+                <h4>From</h4>
+                <p><strong>Meridian Labs, Inc.</strong><br>445 Market Street, Suite 900<br>San Francisco, CA 94105<br>billing@meridian.app</p>
+              </div>
+              <div>
+                <h4>Bill to</h4>
+                <p><strong data-invoice-client>Northwind Co.</strong><br><span data-invoice-email>billing@northwind.co</span><br>Account manager: Olivia Bennett</p>
+              </div>
+              <div>
+                <h4>Payment details</h4>
+                <p>Bank transfer<br>Meridian Labs, Inc.<br>IBAN US00 4820 1192 4400<br>Terms: Net 14</p>
+              </div>
+            </div>
+
+            <div class="table-wrap mt-5">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-right">Unit price</th>
+                    <th class="text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="invoice-items"></tbody>
+              </table>
+            </div>
+
+            <div class="invoice-total">
+              <div class="invoice-total__row"><span>Subtotal</span><strong data-invoice-subtotal>$0.00</strong></div>
+              <div class="invoice-total__row"><span>Tax (8%)</span><strong data-invoice-tax>$0.00</strong></div>
+              <div class="invoice-total__row invoice-total__row--grand"><span>Total due</span><strong data-invoice-total>$0.00</strong></div>
+            </div>
+
+            <hr class="divider">
+            <p class="text-xs text-muted">Thank you for your business. Please include the invoice number with your payment. Late payments may be subject to a 1.5% monthly fee.</p>
+          </div>
+        </section>
+
+        <p class="text-xs text-muted text-center mt-5 no-print">Printing hides the sidebar, topbar and page actions automatically.</p>
+      </main>
+
+      <footer class="footer no-print">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

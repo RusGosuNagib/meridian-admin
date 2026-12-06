@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgot password · Meridian Admin</title>
+  <meta name="description" content="Request a password reset link for the Meridian Admin workspace.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="forgot">
+  <div class="auth-body">
+    <aside class="auth-aside">
+      <a class="auth-aside__brand" href="index.html">
+        <span class="brand-mark"><span data-icon="logo"></span></span>
+        Meridian Admin
+      </a>
+      <div class="auth-aside__body">
+        <h1>Access recovery without the noise.</h1>
+        <p>Enter the email attached to your account and we will send a single-use reset link.</p>
+        <ul class="auth-points">
+          <li><span data-icon="check-circle"></span> Reset links expire after 30 minutes</li>
+          <li><span data-icon="check-circle"></span> Every request is written to the audit log</li>
+          <li><span data-icon="check-circle"></span> Contact an administrator if email is unavailable</li>
+        </ul>
+      </div>
+      <div class="auth-aside__footer">© 2026 Meridian Labs. Internal demo build.</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="auth-logo" href="index.html">
+          <span class="brand-mark"><span data-icon="logo"></span></span>
+          Meridian
+        </a>
+
+        <div class="auth-head">
+          <h1>Forgot password?</h1>
+          <p>We will email you a link to choose a new password.</p>
+        </div>
+
+        <form class="auth-form" data-validate data-auth="forgot" data-success="If the address exists, a reset link is on its way." data-reset>
+          <div class="field">
+            <label class="field__label" for="forgot-email">Work email <span class="req">*</span></label>
+            <input class="input" id="forgot-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required data-validate-email>
+            <span class="field__error"></span>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Send reset link</button>
+        </form>
+
+        <div class="auth-foot">
+          Remembered it? <a href="login.html">Back to sign in</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

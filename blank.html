@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blank page · Meridian Admin</title>
+  <meta name="description" content="A blank starter page with the shared Meridian Admin shell.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="blank">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Blank page</h1>
+            <p>Start here when you add a new screen. The sidebar and topbar come from the shared shell.</p>
+          </div>
+          <div class="page-header__actions">
+            <a class="btn btn--secondary" href="pages.html"><span data-icon="list"></span> All pages</a>
+            <button class="btn btn--primary" type="button" data-action="toast" data-toast-title="Starter page" data-toast="Replace this card with your own content.">
+              <span data-icon="plus"></span> Add content
+            </button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">Your content goes here</div>
+              <div class="card__subtitle">Copy this page, change data-page and start building.</div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="empty">
+              <div class="empty__icon"><span data-icon="file-text"></span></div>
+              <h3>This page is intentionally blank</h3>
+              <p>Use the component library for cards, tables, forms and overlays.</p>
+              <a class="btn btn--secondary btn--sm mt-4" href="components.html"><span data-icon="layers"></span> Browse components</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

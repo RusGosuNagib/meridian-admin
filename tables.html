@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tables · Meridian Admin</title>
+  <meta name="description" content="Data table patterns: search, filters, sorting, pagination and row actions.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="tables">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Tables</h1>
+            <p>A client-side data table with search, filters, sorting, pagination, selection and row actions.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="CSV export is not connected in this template.">
+              <span data-icon="download"></span> Export CSV
+            </button>
+            <a class="btn btn--primary" href="users.html">
+              <span data-icon="user-plus"></span> Invite user
+            </a>
+          </div>
+        </div>
+
+        <section class="card" data-table-root>
+          <div class="table-toolbar">
+            <div class="table-toolbar__search">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="Search users…" aria-label="Search users" data-table-search>
+            </div>
+            <select class="select" aria-label="Filter by status" data-table-filter data-filter-key="status">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="invited">Invited</option>
+              <option value="suspended">Suspended</option>
+            </select>
+            <select class="select" aria-label="Filter by role" data-table-filter data-filter-key="role">
+              <option value="all">All roles</option>
+              <option value="administrator">Administrator</option>
+              <option value="manager">Manager</option>
+              <option value="analyst">Analyst</option>
+              <option value="editor">Editor</option>
+              <option value="viewer">Viewer</option>
+            </select>
+            <div class="table-toolbar__right">
+              <button class="btn btn--sm btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Bulk actions appear when rows are selected.">
+                <span data-icon="trash"></span> Bulk action
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" data-table>
+              <thead>
+                <tr>
+                  <th class="table-check">
+                    <input type="checkbox" aria-label="Select all rows" data-table-select-all>
+                  </th>
+                  <th data-sort-key="user" data-sort-type="text">User</th>
+                  <th data-sort-key="role" data-sort-type="text">Role</th>
+                  <th data-sort-key="team" data-sort-type="text">Team</th>
+                  <th data-sort-key="status" data-sort-type="text">Status</th>
+                  <th data-sort-key="joined" data-sort-type="date">Joined</th>
+                  <th data-sort-key="last" data-sort-type="text">Last active</th>
+                  <th class="cell-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="demo-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="table-footer__info" data-table-info></div>
+            <div class="flex items-center gap-3 wrap">
+              <label class="flex items-center gap-2 text-xs text-muted">
+                Rows
+                <select class="select select--sm" aria-label="Rows per page" data-page-size>
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="all">All</option>
+                </select>
+              </label>
+              <div class="pagination" data-pagination></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="alert alert--info mt-5">
+          <span data-icon="info"></span>
+          <div>
+            <span class="alert__title">Client-side by default</span>
+            Search, filters, sorting and pagination run in the browser. Replace the demo renderer with a server request when you connect a backend.
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

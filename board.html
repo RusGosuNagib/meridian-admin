@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task board · Meridian Admin</title>
+  <meta name="description" content="Kanban task board with drag and drop columns.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="board">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Task board</h1>
+            <p>Drag cards between columns to update their status. Changes stay in the current browser session.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Board filters are not connected in this template.">
+              <span data-icon="filter"></span> Filter
+            </button>
+            <button class="btn btn--primary" type="button" data-modal-open="task-modal">
+              <span data-icon="plus"></span> New task
+            </button>
+          </div>
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <div class="alert alert--info mt-5">
+          <span data-icon="info"></span>
+          <div>
+            <span class="alert__title">Drag and drop</span>
+            Cards use the native HTML5 drag API and work with a mouse or trackpad. Touch support depends on the browser; use the card menu on mobile.
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title" aria-hidden="true">
+    <div class="modal__dialog">
+      <form id="task-form" data-validate>
+        <div class="modal__header">
+          <div>
+            <div class="modal__title" id="task-modal-title">New task</div>
+            <div class="modal__subtitle">Add a task to the selected column.</div>
+          </div>
+          <button class="modal__close" type="button" data-modal-close aria-label="Close dialog"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal__body">
+          <input type="hidden" id="task-column" value="backlog">
+          <div class="form-grid">
+            <div class="field field--full">
+              <label class="field__label" for="task-title">Task title <span class="req">*</span></label>
+              <input class="input" id="task-title" type="text" placeholder="What needs to be done?" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="task-tag">Tag</label>
+              <input class="input" id="task-tag" type="text" placeholder="Engineering">
+            </div>
+            <div class="field">
+              <label class="field__label" for="task-priority">Priority</label>
+              <select class="select" id="task-priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label class="field__label" for="task-description">Description</label>
+              <textarea class="textarea" id="task-description" rows="4" placeholder="Optional details…"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--secondary" type="button" data-modal-close>Cancel</button>
+          <button class="btn btn--primary" type="submit">
+            <span data-icon="plus"></span> Create task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

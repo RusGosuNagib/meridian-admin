@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices · Meridian Admin</title>
+  <meta name="description" content="Billing overview with invoice statuses, totals and quick actions.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="invoices">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Invoices</h1>
+            <p>Track issued invoices, outstanding balances and overdue payments.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="CSV export is not connected in this template.">
+              <span data-icon="download"></span> Export CSV
+            </button>
+            <button class="btn btn--primary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Invoice creation is not connected in this template.">
+              <span data-icon="plus"></span> New invoice
+            </button>
+          </div>
+        </div>
+
+        <div class="invoice-summary" id="invoice-summary"></div>
+
+        <section class="card mt-5" data-table-root>
+          <div class="table-toolbar">
+            <div class="table-toolbar__search">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="Search invoices…" aria-label="Search invoices" data-table-search>
+            </div>
+            <select class="select" aria-label="Filter by status" data-table-filter data-filter-key="status">
+              <option value="all">All statuses</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+              <option value="overdue">Overdue</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" data-table>
+              <thead>
+                <tr>
+                  <th data-sort-key="invoice" data-sort-type="text">Invoice</th>
+                  <th data-sort-key="client" data-sort-type="text">Client</th>
+                  <th data-sort-key="issued" data-sort-type="date">Issued</th>
+                  <th data-sort-key="due" data-sort-type="date">Due</th>
+                  <th class="text-right" data-sort-key="amount" data-sort-type="number">Amount</th>
+                  <th data-sort-key="status" data-sort-type="text">Status</th>
+                  <th class="cell-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoices-body"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="table-footer__info" data-table-info></div>
+            <div class="flex items-center gap-3 wrap">
+              <label class="flex items-center gap-2 text-xs text-muted">
+                Rows
+                <select class="select select--sm" aria-label="Rows per page" data-page-size>
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="all">All</option>
+                </select>
+              </label>
+              <div class="pagination" data-pagination></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="alert alert--info mt-5">
+          <span data-icon="info"></span>
+          <div>
+            <span class="alert__title">Demo billing data</span>
+            Amounts and statuses are generated locally. Connect your billing provider before using this page in production.
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charts · Meridian Admin</title>
+  <meta name="description" content="Lightweight SVG charts without chart libraries: line, bar, donut and sparklines.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="charts">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Charts</h1>
+            <p>Small, responsive SVG charts rendered without any third-party library. Colors follow the active theme.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Chart export is not connected in this template.">
+              <span data-icon="download"></span> Export
+            </button>
+            <button class="btn btn--primary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Charts are re-rendered from local demo data.">
+              <span data-icon="refresh"></span> Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Annual recurring revenue</span>
+              <span class="stat__icon"><span data-icon="credit-card"></span></span>
+            </div>
+            <span class="stat__value">$579k</span>
+            <span class="stat__meta"><span class="stat__delta"><span data-icon="trending-up"></span>+18.4%</span><span>year over year</span></span>
+          </article>
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Trial conversion</span>
+              <span class="stat__icon stat__icon--success"><span data-icon="target"></span></span>
+            </div>
+            <span class="stat__value">24.8%</span>
+            <span class="stat__meta"><span class="stat__delta"><span data-icon="trending-up"></span>+2.1%</span><span>vs last quarter</span></span>
+          </article>
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Net churn</span>
+              <span class="stat__icon stat__icon--warning"><span data-icon="trending-down"></span></span>
+            </div>
+            <span class="stat__value">1.2%</span>
+            <span class="stat__meta"><span class="stat__delta is-down"><span data-icon="trending-down"></span>−0.3%</span><span>lower is better</span></span>
+          </article>
+          <article class="stat">
+            <div class="stat__top">
+              <span class="stat__label">Support satisfaction</span>
+              <span class="stat__icon stat__icon--success"><span data-icon="check-circle"></span></span>
+            </div>
+            <span class="stat__value">94.6%</span>
+            <span class="stat__meta"><span class="stat__delta"><span data-icon="trending-up"></span>+1.4%</span><span>last 30 days</span></span>
+          </article>
+        </div>
+
+        <div class="dash-grid mt-5">
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Revenue and expenses</div>
+                <div class="card__subtitle">Monthly totals for the current year</div>
+              </div>
+              <div class="legend-inline">
+                <span><i class="dot"></i> Revenue</span>
+                <span><i class="dot dot--warning"></i> Expenses</span>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="chart" data-chart="revenue" data-chart-height="280"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Traffic mix</div>
+                <div class="card__subtitle">Sessions by source</div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="chart" data-chart="traffic" data-chart-height="240"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid mt-5">
+          <section class="card span-6">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Orders this week</div>
+                <div class="card__subtitle">Daily order volume</div>
+              </div>
+              <span class="badge badge--success">+6.2%</span>
+            </div>
+            <div class="card__body">
+              <div class="chart" data-chart="weekly" data-chart-height="240"></div>
+            </div>
+          </section>
+
+          <section class="card span-6">
+            <div class="card__header">
+              <div>
+                <div class="card__title">New signups</div>
+                <div class="card__subtitle">Last six weeks</div>
+              </div>
+              <span class="badge badge--primary">Weekly</span>
+            </div>
+            <div class="card__body">
+              <div class="chart" data-chart="signups" data-chart-height="240"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="dash-grid mt-5">
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Retention</div>
+                <div class="card__subtitle">Cohort retention over six months</div>
+              </div>
+              <span class="badge badge--success">84% in June</span>
+            </div>
+            <div class="card__body">
+              <div class="chart" data-chart="retention" data-chart-height="220"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Service health</div>
+                <div class="card__subtitle">Rolling 30-day metrics</div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="metric-row"><span>Uptime</span><strong>99.98%</strong></div>
+              <div class="metric-row"><span>Average response</span><strong>142 ms</strong></div>
+              <div class="metric-row"><span>Error rate</span><strong>0.04%</strong></div>
+              <div class="metric-row"><span>Open incidents</span><strong>0</strong></div>
+              <div class="mt-4">
+                <div class="demo-label">Weekly trend</div>
+                <div class="chart" data-chart="spark" data-values="12,14,13,16,15,18,17,21,20,24"></div>
+              </div>
+              <div class="mt-4">
+                <div class="flex items-center justify-between text-xs text-muted mb-2"><span>Capacity used</span><strong class="text-2">68%</strong></div>
+                <div class="progress"><div class="progress__bar" data-value="68"></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card mt-5">
+          <div class="card__header">
+            <div>
+              <div class="card__title">Goal completion</div>
+              <div class="card__subtitle">Quarterly targets across teams</div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="goal-row">
+              <span class="goal-row__label">Revenue</span>
+              <div class="progress"><div class="progress__bar" data-value="72"></div></div>
+              <span class="goal-row__value">72%</span>
+            </div>
+            <div class="goal-row">
+              <span class="goal-row__label">New customers</span>
+              <div class="progress"><div class="progress__bar" data-value="58"></div></div>
+              <span class="goal-row__value">58%</span>
+            </div>
+            <div class="goal-row">
+              <span class="goal-row__label">Support SLA</span>
+              <div class="progress"><div class="progress__bar progress__bar--success" data-value="91"></div></div>
+              <span class="goal-row__value">91%</span>
+            </div>
+            <div class="goal-row">
+              <span class="goal-row__label">Churn target</span>
+              <div class="progress"><div class="progress__bar progress__bar--warning" data-value="44"></div></div>
+              <span class="goal-row__value">44%</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

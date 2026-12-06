@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms · Meridian Admin</title>
+  <meta name="description" content="Corporate form controls with validation, switches, selects and file upload.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="forms">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Forms</h1>
+            <p>Standard inputs, selects, switches and file upload with inline validation on submit.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Import is not connected in this template.">
+              <span data-icon="upload"></span> Import
+            </button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <form class="card span-8" data-validate data-success="Profile changes were saved.">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Account details</div>
+                <div class="card__subtitle">Basic information visible to your team</div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field__label" for="first-name">First name <span class="req">*</span></label>
+                  <input class="input" id="first-name" name="first-name" type="text" value="Alex" required data-error="Enter your first name.">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="last-name">Last name <span class="req">*</span></label>
+                  <input class="input" id="last-name" name="last-name" type="text" value="Morgan" required data-error="Enter your last name.">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="email">Work email <span class="req">*</span></label>
+                  <input class="input" id="email" name="email" type="email" value="alex.morgan@meridian.app" required data-validate-email>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="phone">Phone</label>
+                  <input class="input" id="phone" name="phone" type="tel" value="+1 (415) 555-0132" autocomplete="tel">
+                  <span class="field__hint">Include the country code.</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="role">Role</label>
+                  <select class="select" id="role" name="role">
+                    <option selected>Administrator</option>
+                    <option>Manager</option>
+                    <option>Analyst</option>
+                    <option>Editor</option>
+                    <option>Viewer</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="timezone">Timezone</label>
+                  <select class="select" id="timezone" name="timezone">
+                    <option selected>(GMT-08:00) Pacific Time</option>
+                    <option>(GMT-05:00) Eastern Time</option>
+                    <option>(GMT+00:00) UTC</option>
+                    <option>(GMT+01:00) Central European Time</option>
+                    <option>(GMT+09:00) Japan Standard Time</option>
+                  </select>
+                </div>
+              </div>
+
+              <hr class="divider">
+
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field__label" for="company">Company</label>
+                  <input class="input" id="company" name="company" type="text" value="Meridian Labs">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="vat">VAT / Tax ID</label>
+                  <input class="input" id="vat" name="vat" type="text" value="US-4820-1192">
+                </div>
+                <div class="field field--full">
+                  <label class="field__label" for="address">Billing address</label>
+                  <input class="input" id="address" name="address" type="text" value="445 Market Street, Suite 900, San Francisco, CA 94105">
+                </div>
+              </div>
+
+              <hr class="divider">
+
+              <div class="field">
+                <label class="field__label" for="bio">Short bio</label>
+                <textarea class="textarea" id="bio" name="bio" rows="4" data-min="20">Operations lead focused on billing, access control and internal reporting.</textarea>
+                <span class="field__hint">Shown on your profile. Minimum 20 characters.</span>
+                <span class="field__error"></span>
+              </div>
+
+              <div class="check-list mt-5">
+                <label class="check">
+                  <input type="checkbox" checked>
+                  <span class="check__text">Email me about billing and security events
+                    <small>Critical account events are always sent.</small>
+                  </span>
+                </label>
+                <label class="check">
+                  <input type="checkbox">
+                  <span class="check__text">Receive the weekly operations digest</span>
+                </label>
+                <label class="switch mt-2">
+                  <input type="checkbox" data-collapse-preference>
+                  <span class="switch__track"></span>
+                  <span>Keep the sidebar collapsed by default</span>
+                </label>
+              </div>
+
+              <div class="mt-5">
+                <div class="demo-label">Profile photo</div>
+                <div class="dropzone" data-action="toast" data-toast-title="Demo action" data-toast="File upload is not connected in this template.">
+                  <span data-icon="upload" data-icon-size="28"></span>
+                  <strong>Drop a file here or click to browse</strong>
+                  <small>PNG, JPG or SVG up to 2 MB</small>
+                </div>
+              </div>
+            </div>
+            <div class="card__footer">
+              <span class="text-xs text-muted">Changes are validated before saving.</span>
+              <div class="flex gap-2">
+                <button class="btn btn--secondary" type="reset">Cancel</button>
+                <button class="btn btn--primary" type="submit">
+                  <span data-icon="save"></span> Save changes
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="span-4">
+            <section class="card">
+              <div class="card__header">
+                <div class="card__title">Form guidelines</div>
+              </div>
+              <div class="card__body">
+                <ul class="check-list">
+                  <li class="flex items-start gap-2 text-sm text-2">
+                    <span class="text-success"><span data-icon="check"></span></span>
+                    Mark every required field with an asterisk.
+                  </li>
+                  <li class="flex items-start gap-2 text-sm text-2">
+                    <span class="text-success"><span data-icon="check"></span></span>
+                    Validate on submit, clear errors while typing.
+                  </li>
+                  <li class="flex items-start gap-2 text-sm text-2">
+                    <span class="text-success"><span data-icon="check"></span></span>
+                    Keep help text short and next to the field.
+                  </li>
+                  <li class="flex items-start gap-2 text-sm text-2">
+                    <span class="text-success"><span data-icon="check"></span></span>
+                    Use a single primary action per form.
+                  </li>
+                </ul>
+                <div class="alert alert--warning mt-5">
+                  <span data-icon="alert-triangle"></span>
+                  <div>
+                    <span class="alert__title">Demo validation</span>
+                    Required fields and email format are checked locally. Add server-side validation before connecting a real backend.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card mt-5">
+              <div class="card__header">
+                <div class="card__title">Need help?</div>
+              </div>
+              <div class="card__body">
+                <p class="text-sm text-muted">Read the form conventions or contact the platform team if a control is missing.</p>
+                <a class="btn btn--secondary btn--block mt-4" href="components.html">
+                  <span data-icon="layers"></span> Browse components
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="card mt-5">
+          <div class="card__header">
+            <div>
+              <div class="card__title">Input states</div>
+              <div class="card__subtitle">Default, error, disabled and read-only controls</div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="state-default">Default</label>
+                <input class="input" id="state-default" type="text" placeholder="Enter a value">
+              </div>
+              <div class="field has-error">
+                <label class="field__label" for="state-error">Error</label>
+                <input class="input is-invalid" id="state-error" type="text" value="not-an-email">
+                <span class="field__error">Enter a valid email address.</span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="state-disabled">Disabled</label>
+                <input class="input" id="state-disabled" type="text" value="Managed by your administrator" disabled>
+              </div>
+              <div class="field">
+                <label class="field__label" for="state-readonly">Read only</label>
+                <input class="input" id="state-readonly" type="text" value="workspace_4820" readonly>
+              </div>
+              <div class="field">
+                <label class="field__label" for="state-select">Select</label>
+                <select class="select" id="state-select">
+                  <option>Option one</option>
+                  <option>Option two</option>
+                  <option>Option three</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="state-textarea">Textarea</label>
+                <textarea class="textarea" id="state-textarea" rows="3" placeholder="Add a note…"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

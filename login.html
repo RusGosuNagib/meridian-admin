@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Meridian Admin</title>
+  <meta name="description" content="Sign in to the Meridian Admin demo workspace.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="login">
+  <div class="auth-body">
+    <aside class="auth-aside">
+      <a class="auth-aside__brand" href="index.html">
+        <span class="brand-mark"><span data-icon="logo"></span></span>
+        Meridian Admin
+      </a>
+      <div class="auth-aside__body">
+        <h1>One calm place for your operations.</h1>
+        <p>Billing, access, reporting and day-to-day administration for teams that prefer clarity over noise.</p>
+        <ul class="auth-points">
+          <li><span data-icon="check-circle"></span> Role-based access with clear audit trails</li>
+          <li><span data-icon="check-circle"></span> Invoices, users and files in one workspace</li>
+          <li><span data-icon="check-circle"></span> Light and dark themes that follow your system</li>
+        </ul>
+      </div>
+      <div class="auth-aside__footer">© 2026 Meridian Labs. Internal demo build.</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="auth-logo" href="index.html">
+          <span class="brand-mark"><span data-icon="logo"></span></span>
+          Meridian
+        </a>
+
+        <div class="auth-head">
+          <h1>Welcome back</h1>
+          <p>Sign in to continue to your workspace.</p>
+        </div>
+
+        <form class="auth-form" data-validate data-auth="login" data-success="Signed in. Redirecting…" data-redirect="index.html">
+          <div class="field">
+            <label class="field__label" for="login-email">Work email <span class="req">*</span></label>
+            <input class="input" id="login-email" name="email" type="email" value="alex.morgan@meridian.app" autocomplete="email" required data-validate-email>
+            <span class="field__error"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="login-password">Password <span class="req">*</span></label>
+            <div class="input-icon">
+              <span data-icon="lock"></span>
+              <input class="input" id="login-password" name="password" type="password" value="meridian-demo" autocomplete="current-password" required data-min="8">
+              <button class="input-icon__action" type="button" data-password-toggle aria-label="Show password"><span data-icon="eye"></span></button>
+            </div>
+            <span class="field__error"></span>
+          </div>
+
+          <div class="auth-row">
+            <label class="check">
+              <input type="checkbox" checked>
+              <span class="check__text">Remember me</span>
+            </label>
+            <a href="forgot.html">Forgot password?</a>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+        </form>
+
+        <div class="auth-divider mt-5">or continue with</div>
+        <div class="auth-social mt-3">
+          <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="SSO providers are not connected in this template.">Google</button>
+          <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="SSO providers are not connected in this template.">Microsoft</button>
+        </div>
+
+        <div class="auth-foot">New to Meridian? <a href="register.html">Create an account</a></div>
+
+        <div class="auth-demo">
+          Demo access: <code>alex.morgan@meridian.app</code> with password <code>meridian-demo</code>. No credentials leave the browser.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

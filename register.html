@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · Meridian Admin</title>
+  <meta name="description" content="Create a Meridian Admin demo account.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="register">
+  <div class="auth-body">
+    <aside class="auth-aside">
+      <a class="auth-aside__brand" href="index.html">
+        <span class="brand-mark"><span data-icon="logo"></span></span>
+        Meridian Admin
+      </a>
+      <div class="auth-aside__body">
+        <h1>Set up your workspace in minutes.</h1>
+        <p>A clean corporate admin template with the pages and components most back-office products need.</p>
+        <ul class="auth-points">
+          <li><span data-icon="check-circle"></span> No frameworks, no build step, no runtime dependencies</li>
+          <li><span data-icon="check-circle"></span> Works with any backend or static hosting</li>
+          <li><span data-icon="check-circle"></span> Accessible focus states and keyboard support</li>
+        </ul>
+      </div>
+      <div class="auth-aside__footer">© 2026 Meridian Labs. Internal demo build.</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card auth-card--wide">
+        <a class="auth-logo" href="index.html">
+          <span class="brand-mark"><span data-icon="logo"></span></span>
+          Meridian
+        </a>
+
+        <div class="auth-head">
+          <h1>Create your account</h1>
+          <p>Start with the demo workspace, then connect your own data.</p>
+        </div>
+
+        <form class="auth-form" data-validate data-auth="register" data-success="Account created. Redirecting to sign in…" data-redirect="login.html">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="reg-first">First name <span class="req">*</span></label>
+              <input class="input" id="reg-first" name="first" type="text" placeholder="Alex" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="reg-last">Last name <span class="req">*</span></label>
+              <input class="input" id="reg-last" name="last" type="text" placeholder="Morgan" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field field--full">
+              <label class="field__label" for="reg-email">Work email <span class="req">*</span></label>
+              <input class="input" id="reg-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required data-validate-email>
+              <span class="field__error"></span>
+            </div>
+            <div class="field field--full">
+              <label class="field__label" for="reg-company">Company</label>
+              <input class="input" id="reg-company" name="company" type="text" placeholder="Meridian Labs">
+            </div>
+            <div class="field">
+              <label class="field__label" for="reg-password">Password <span class="req">*</span></label>
+              <div class="input-icon">
+                <span data-icon="lock"></span>
+                <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password" required data-min="12">
+                <button class="input-icon__action" type="button" data-password-toggle aria-label="Show password"><span data-icon="eye"></span></button>
+              </div>
+              <span class="field__hint">At least 12 characters.</span>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="reg-confirm">Confirm password <span class="req">*</span></label>
+              <div class="input-icon">
+                <span data-icon="lock"></span>
+                <input class="input" id="reg-confirm" name="confirm" type="password" autocomplete="new-password" required data-min="12">
+                <button class="input-icon__action" type="button" data-password-toggle aria-label="Show password"><span data-icon="eye"></span></button>
+              </div>
+              <span class="field__error"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" required data-error="Accept the terms to continue.">
+              <span class="check__text">I agree to the terms of service and privacy policy.</span>
+            </label>
+            <span class="field__error"></span>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Create account</button>
+        </form>
+
+        <div class="auth-foot">Already have an account? <a href="login.html">Sign in</a></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

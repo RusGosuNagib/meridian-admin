@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar · Meridian Admin</title>
+  <meta name="description" content="Month calendar with events, navigation and an upcoming schedule.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body data-page="calendar">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="app__main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header__text">
+            <h1>Calendar</h1>
+            <p>Team schedule, billing dates and operational deadlines in one month view.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Calendar sync is not connected in this template.">
+              <span data-icon="refresh"></span> Sync
+            </button>
+            <button class="btn btn--primary" type="button" data-action="toast" data-toast-title="Demo action" data-toast="Event creation is not connected in this template.">
+              <span data-icon="plus"></span> New event
+            </button>
+          </div>
+        </div>
+
+        <div class="calendar-layout">
+          <section class="card">
+            <div class="card__header card__header--wrap">
+              <div class="flex items-center gap-3 wrap">
+                <h2 class="text-md fw-600" id="calendar-label">Month</h2>
+                <div class="legend-inline">
+                  <span><i class="dot"></i> Meeting</span>
+                  <span><i class="dot dot--success"></i> Review</span>
+                  <span><i class="dot dot--warning"></i> Deadline</span>
+                  <span><i class="dot dot--danger"></i> Release</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button class="icon-button" type="button" data-calendar-prev aria-label="Previous month"><span data-icon="chevron-left"></span></button>
+                <button class="btn btn--sm btn--secondary" type="button" data-calendar-today>Today</button>
+                <button class="icon-button" type="button" data-calendar-next aria-label="Next month"><span data-icon="chevron-right"></span></button>
+              </div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </section>
+
+          <aside class="card">
+            <div class="card__header">
+              <div>
+                <div class="card__title">Upcoming</div>
+                <div class="card__subtitle">Next scheduled items</div>
+              </div>
+            </div>
+            <div class="card__body" id="upcoming-list"></div>
+            <div class="card__footer">
+              <span class="text-xs text-muted">All times in Pacific Time</span>
+              <a class="text-xs fw-600" href="board.html">Task board</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 Meridian Admin. A clean corporate template.</span>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="pages.html">All pages</a>
+          <a href="components.html">Components</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-title" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--sm">
+      <div class="modal__header">
+        <div>
+          <div class="modal__title" id="event-title">Event</div>
+          <div class="modal__subtitle" id="event-meta">Date and time</div>
+        </div>
+        <button class="modal__close" type="button" data-modal-close aria-label="Close dialog"><span data-icon="x"></span></button>
+      </div>
+      <div class="modal__body">
+        <div class="flex items-center gap-3">
+          <span class="avatar avatar--sm avatar--green">OB</span>
+          <div class="grow">
+            <div class="text-sm fw-600">Olivia Bennett</div>
+            <div class="text-xs text-muted">Organizer · Sales</div>
+          </div>
+          <span class="badge badge--primary">Meeting</span>
+        </div>
+        <p class="text-sm text-muted mt-4">Agenda and meeting notes are placeholder content for the template. Connect a calendar provider to show real events.</p>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" type="button" data-modal-close>Close</button>
+        <button class="btn btn--primary" type="button" data-modal-close data-action="toast" data-toast-title="Demo action" data-toast="Event editing is not connected.">Edit event</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
